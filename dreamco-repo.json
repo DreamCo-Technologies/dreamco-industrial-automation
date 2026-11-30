@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "repository": "DreamCo-Technologies/dreamco-industrial-automation",
+  "capability_domain": "Offline PLC-style state machine and safety interlocks",
+  "implementation_language": "python",
+  "version": "0.1.0",
+  "status": "foundation",
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery",
+    "credentials": "none for local CI",
+    "execution_mode": "explicit opt-in; no production writes or hardware actions"
+  }
+}
