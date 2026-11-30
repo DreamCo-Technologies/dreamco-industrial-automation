@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-industrial-automation",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "industrial.plc_interlock_simulation",
+  "capability_id": "industrial.python.plc_interlocks",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
