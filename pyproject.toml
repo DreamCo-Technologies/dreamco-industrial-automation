@@ -1,5 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "dreamco-industrial-automation"
 version = "0.1.0"
 description = "Offline industrial automation simulation and interlock logic"
 requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
