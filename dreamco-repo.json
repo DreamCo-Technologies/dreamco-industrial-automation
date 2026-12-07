@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.1",
+  "repository": "DreamCo-Technologies/dreamco-industrial-automation",
+  "capability_domain": "PLC programming; Ladder Logic; Structured Text; industrial protocols; process simulation.",
+  "implementation_language": "python",
+  "version": "0.1.0",
+  "status": "foundation",
+  "readiness": "review_pending",
+  "entrypoint": "src/dreamco_industrial/plc.py",
+  "capability_ids": [
+    "dreamco.industrial_automation"
+  ],
+  "planned_scope": "PLC programming; Ladder Logic; Structured Text; industrial protocols; process simulation.",
+  "implemented_capabilities": [
+    "Offline PLC-style interlock simulation",
+    "Fail-safe simulated output"
+  ],
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no autonomous hardware, cloud deployment, or production writes"
+  },
+  "validation": {
+    "pull_request_ci": true,
+    "unit_tests": true,
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing CI",
+      "domain owner review",
+      "approved immutable commit SHA"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-industrial-automation",
+  "name": "dreamco-industrial-automation",
+  "capability_id": "dreamco.industrial_automation",
+  "domain": "industrial_control",
+  "summary": "Offline PLC-style interlock state simulation with latched safety trips and fail-safe simulated outputs; no live controller or actuator connection.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/dreamco_industrial/plc.py"
+    ],
+    "supported_operations": [
+      "offline_plc_style_interlock_simulation",
+      "fail_safe_simulated_output"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.industrial_automation",
+      "description": "Offline PLC-style interlock simulation; Fail-safe simulated output",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/dreamco_industrial/plc.py",
+        "tests/test_latched_interlock.py",
+        "tests/test_plc.py"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "tests/test_latched_interlock.py",
+      "tests/test_plc.py"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local PLC-style interlock simulation and unit tests are present in the implementation PR. This is a software-only safety model, not a certified safety controller; no live PLC, GPIO, motor, actuator, or industrial network access is available. Central Buddy dispatch remains pending."
+}
