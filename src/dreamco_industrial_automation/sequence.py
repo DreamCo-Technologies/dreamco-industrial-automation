@@ -77,6 +77,8 @@ def sign_envelope(envelope: BuddyEnvelope, key: bytes) -> BuddyEnvelope:
 
 
 def verify_envelope(envelope: BuddyEnvelope, key: bytes, repository: str) -> bool:
+    if not isinstance(envelope, BuddyEnvelope):
+        return False
     if not isinstance(key, bytes) or not key or not isinstance(repository, str):
         return False
     if envelope.schema != SCHEMA or envelope.target_repository != repository:
@@ -134,7 +136,7 @@ def simulate_sequence(
             or not 0 <= step.duration_ms <= max_step_duration_ms
             or not isinstance(step.required_interlocks, tuple)
             or not step.required_interlocks
-            or any(name not in _ALLOWED_INTERLOCKS for name in step.required_interlocks)
+            or any(not isinstance(name, str) or name not in _ALLOWED_INTERLOCKS for name in step.required_interlocks)
         ):
             return SimulationResult(
                 "BLOCKED_INVALID_SEQUENCE", tuple(completed), step.step_id, duration
