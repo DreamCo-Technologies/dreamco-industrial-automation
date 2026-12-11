@@ -78,6 +78,15 @@ class IndustrialAutomationTests(unittest.TestCase):
         self.assertFalse(verify_envelope(changed, b"test-key", envelope.target_repository))
         self.assertFalse(verify_envelope(signed, b"", envelope.target_repository))
 
+    def test_unknown_and_unhashable_interlocks_fail_closed(self):
+        unknown = Step("s1", "inspect", 1, ("not_an_interlock",))
+        unhashable = Step("s2", "inspect", 1, ([],))
+        self.assertEqual(simulate_sequence([unknown], SAFE).status, "BLOCKED_INVALID_SEQUENCE")
+        self.assertEqual(simulate_sequence([unhashable], SAFE).status, "BLOCKED_INVALID_SEQUENCE")
+
+    def test_wrong_envelope_type_is_rejected(self):
+        self.assertFalse(verify_envelope(object(), b"test-key", "repo"))
+
 
 if __name__ == "__main__":
     unittest.main()
